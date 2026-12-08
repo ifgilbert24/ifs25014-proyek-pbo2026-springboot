@@ -68,7 +68,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         grid.addColumn(user -> user.getRole().name()).setHeader("Peran").setAutoWidth(true).setSortable(true);
         grid.addComponentColumn(user -> {
             Button viewBtn = new Button("Lihat Transaksi", e -> UI.getCurrent().navigate(
-                    UserTransactionsView.class,
+                    "user-transactions",
                     QueryParameters.simple(Map.of("userId", String.valueOf(user.getId())))
             ));
             viewBtn.addThemeVariants(ButtonVariant.SMALL, ButtonVariant.PRIMARY);
@@ -86,7 +86,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     public void beforeEnter(BeforeEnterEvent event) {
         Optional<User> current = AuthSession.currentUser(userRepository);
         if (current.isEmpty() || !current.get().isAdmin()) {
-            event.forwardTo(FinanceView.class);
+            event.forwardTo("");
             return;
         }
         grid.setItems(userUseCase.listUsers());

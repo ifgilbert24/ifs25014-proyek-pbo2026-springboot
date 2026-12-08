@@ -19,6 +19,20 @@ spring:
 
 server:
   port: ${APP_PORT:${PORT:8080}}
+  compression:
+    enabled: true
+    min-response-size: 512
+    mime-types:
+      - text/html
+      - text/xml
+      - text/plain
+      - text/css
+      - text/javascript
+      - application/javascript
+      - application/json
+      - application/xml
+      - image/svg+xml
+      - application/manifest+json
   servlet:
     session:
       timeout: 8h
@@ -40,5 +54,8 @@ app:
 
 vaadin:
   launch-browser: false
+  eager-server-load: true
+  react:
+    enable: false
   liveReload:
     enabled: true

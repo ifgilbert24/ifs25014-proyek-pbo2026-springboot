@@ -92,6 +92,10 @@
                 <groupId>com.vaadin</groupId>
                 <artifactId>vaadin-maven-plugin</artifactId>
                 <version>${vaadin.version}</version>
+                <configuration>
+                    <reactEnable>false</reactEnable>
+                    <eagerServerLoad>true</eagerServerLoad>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>
@@ -196,6 +200,8 @@
                         </executions>
                         <configuration>
                             <forceProductionBuild>true</forceProductionBuild>
+                            <reactEnable>false</reactEnable>
+                            <eagerServerLoad>true</eagerServerLoad>
                         </configuration>
                     </plugin>
                 </plugins>

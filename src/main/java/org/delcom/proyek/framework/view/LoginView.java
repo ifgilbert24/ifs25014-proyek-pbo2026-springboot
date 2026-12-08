@@ -100,7 +100,7 @@ public class LoginView extends Main implements BeforeEnterObserver {
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
         if (AuthSession.currentUser(userRepository).isPresent()) {
-            event.forwardTo(FinanceView.class);
+            event.forwardTo("");
         }
     }
 
@@ -112,7 +112,7 @@ public class LoginView extends Main implements BeforeEnterObserver {
             AuthSession.login(user);
             Notification.show("Selamat datang, " + user.getFullName(), 2500, Notification.Position.TOP_END)
                     .addThemeVariants(NotificationVariant.SUCCESS);
-            UI.getCurrent().navigate(FinanceView.class);
+            UI.getCurrent().navigate("");
         } catch (ValidationException ex) {
             Notification.show(ex.getMessage(), 3500, Notification.Position.TOP_END)
                     .addThemeVariants(NotificationVariant.ERROR);

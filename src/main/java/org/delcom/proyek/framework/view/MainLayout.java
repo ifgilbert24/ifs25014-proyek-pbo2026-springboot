@@ -1,6 +1,6 @@
 package org.delcom.proyek.framework.view;
 
-import com.vaadin.flow.component.AttachEvent;
+import com.vaadin.flow.component.HasElement;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
@@ -73,19 +73,18 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
     }
 
     @Override
-    protected void onAttach(AttachEvent attachEvent) {
-        super.onAttach(attachEvent);
-        getElement().executeJs(
-                "const c = this.shadowRoot && this.shadowRoot.querySelector('[part=\"content\"]');"
-                        + "if (c) { c.setAttribute('role', 'main'); }"
-        );
+    public void showRouterLayoutContent(HasElement content) {
+        super.showRouterLayoutContent(content);
+        if (content != null) {
+            content.getElement().setAttribute("role", "main");
+        }
     }
 
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
         Optional<User> current = AuthSession.currentUser(userRepository);
         if (current.isEmpty()) {
-            event.forwardTo(LoginView.class);
+            event.forwardTo("login");
             return;
         }
         rebuildChrome(current.get());
@@ -111,17 +110,17 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
 
         SideNav primaryNav = new SideNav("Menu Utama");
         primaryNav.setWidthFull();
-        primaryNav.addItem(new SideNavItem("Workspace Analitik", FinanceView.class, navIcon(VaadinIcon.DASHBOARD)));
-        primaryNav.addItem(new SideNavItem("Sumber Data", DataSourceView.class, navIcon(VaadinIcon.DATABASE)));
-        primaryNav.addItem(new SideNavItem("Profil Saya", ProfileView.class, navIcon(VaadinIcon.USER)));
+        primaryNav.addItem(new SideNavItem("Workspace Analitik", "", navIcon(VaadinIcon.DASHBOARD)));
+        primaryNav.addItem(new SideNavItem("Sumber Data", "data", navIcon(VaadinIcon.DATABASE)));
+        primaryNav.addItem(new SideNavItem("Profil Saya", "profile", navIcon(VaadinIcon.USER)));
         drawerContent.add(primaryNav);
 
         if (user.isAdmin()) {
             SideNav adminNav = new SideNav("Administrasi");
             adminNav.setWidthFull();
-            adminNav.addItem(new SideNavItem("Daftar Pengguna", UsersView.class, navIcon(VaadinIcon.USERS)));
-            adminNav.addItem(new SideNavItem("Transaksi Pengguna", UserTransactionsView.class, navIcon(VaadinIcon.LIST_UL)));
-            adminNav.addItem(new SideNavItem("Analitik NL-BI", BiAdminView.class, navIcon(VaadinIcon.BAR_CHART)));
+            adminNav.addItem(new SideNavItem("Daftar Pengguna", "users", navIcon(VaadinIcon.USERS)));
+            adminNav.addItem(new SideNavItem("Transaksi Pengguna", "user-transactions", navIcon(VaadinIcon.LIST_UL)));
+            adminNav.addItem(new SideNavItem("Analitik NL-BI", "bi-analytics", navIcon(VaadinIcon.BAR_CHART)));
             drawerContent.add(adminNav);
         }
 
@@ -142,10 +141,10 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         menuBar.addThemeVariants(MenuBarVariant.LUMO_TERTIARY);
         MenuItem rootItem = menuBar.addItem(triggerContent);
         SubMenu subMenu = rootItem.getSubMenu();
-        subMenu.addItem("Profil", e -> UI.getCurrent().navigate(ProfileView.class));
+        subMenu.addItem("Profil", e -> UI.getCurrent().navigate("profile"));
         subMenu.addItem("Keluar", e -> {
             AuthSession.logout();
-            UI.getCurrent().navigate(LoginView.class);
+            UI.getCurrent().navigate("login");
         });
 
         userHeaderArea.add(menuBar);

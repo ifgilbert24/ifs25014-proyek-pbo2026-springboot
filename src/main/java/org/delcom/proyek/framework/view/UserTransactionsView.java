@@ -108,7 +108,7 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
     public void beforeEnter(BeforeEnterEvent event) {
         Optional<User> current = AuthSession.currentUser(userRepository);
         if (current.isEmpty() || !current.get().isAdmin()) {
-            event.forwardTo(FinanceView.class);
+            event.forwardTo("");
             return;
         }
         List<User> users = userUseCase.listUsers();

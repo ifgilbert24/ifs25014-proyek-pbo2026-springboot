@@ -113,7 +113,7 @@ public class BiAdminView extends VerticalLayout implements BeforeEnterObserver {
     public void beforeEnter(BeforeEnterEvent event) {
         Optional<User> current = AuthSession.currentUser(userRepository);
         if (current.isEmpty() || !current.get().isAdmin()) {
-            event.forwardTo(FinanceView.class);
+            event.forwardTo("");
             return;
         }
         try {

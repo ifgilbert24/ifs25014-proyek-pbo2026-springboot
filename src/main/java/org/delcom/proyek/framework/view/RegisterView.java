@@ -111,7 +111,7 @@ public class RegisterView extends Main implements BeforeEnterObserver {
     @Override
     public void beforeEnter(BeforeEnterEvent event) {
         if (AuthSession.currentUser(userRepository).isPresent()) {
-            event.forwardTo(FinanceView.class);
+            event.forwardTo("");
         }
     }
 
@@ -127,7 +127,7 @@ public class RegisterView extends Main implements BeforeEnterObserver {
             authUseCase.register(usernameField.getValue(), password, fullNameField.getValue());
             Notification.show("Registrasi berhasil! Silakan masuk.", 3000, Notification.Position.TOP_END)
                     .addThemeVariants(NotificationVariant.SUCCESS);
-            UI.getCurrent().navigate(LoginView.class);
+            UI.getCurrent().navigate("login");
         } catch (ValidationException ex) {
             Notification.show(ex.getMessage(), 3500, Notification.Position.TOP_END)
                     .addThemeVariants(NotificationVariant.ERROR);

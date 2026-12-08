@@ -133,7 +133,7 @@ public class DataSourceView extends VerticalLayout implements BeforeEnterObserve
         Div titleBlock = new Div(title, subtitle);
 
         Button toWorkspaceBtn = new Button("Workspace Analitik", actionIcon(VaadinIcon.DASHBOARD),
-                e -> UI.getCurrent().navigate(FinanceView.class));
+                e -> UI.getCurrent().navigate(""));
         Button importCsvBtn = new Button("Import CSV", actionIcon(VaadinIcon.UPLOAD), e -> openCsvImportDialog());
         importCsvBtn.addThemeVariants(ButtonVariant.PRIMARY);
         Button sampleBtn = new Button("Muat Data Contoh", actionIcon(VaadinIcon.TABLE), e -> handleLoadSampleDataset());

@@ -149,7 +149,7 @@ public class FinanceView extends VerticalLayout implements BeforeEnterObserver {
         Div titleBlock = new Div(title, subtitle, datasetStatusPill);
 
         Button dataSourceBtn = new Button("Sumber Data", actionIcon(VaadinIcon.DATABASE),
-                e -> UI.getCurrent().navigate(DataSourceView.class));
+                e -> UI.getCurrent().navigate("data"));
         quickLoadSampleBtn.addThemeVariants(ButtonVariant.PRIMARY);
         quickLoadSampleBtn.addClickListener(e -> handleLoadSampleDataset());
 
@@ -248,7 +248,7 @@ public class FinanceView extends VerticalLayout implements BeforeEnterObserver {
         loadSampleBtn.addThemeVariants(ButtonVariant.PRIMARY, ButtonVariant.SMALL);
 
         Button openDataSourceBtn = new Button("Buka Sumber Data", actionIcon(VaadinIcon.DATABASE),
-                e -> UI.getCurrent().navigate(DataSourceView.class));
+                e -> UI.getCurrent().navigate("data"));
         openDataSourceBtn.addThemeVariants(ButtonVariant.SMALL);
 
         HorizontalLayout emptyActions = new HorizontalLayout(loadSampleBtn, openDataSourceBtn);
