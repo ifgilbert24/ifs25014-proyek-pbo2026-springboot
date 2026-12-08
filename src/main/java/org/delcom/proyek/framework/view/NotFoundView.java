@@ -20,16 +20,15 @@ import jakarta.servlet.http.HttpServletResponse;
 @PageTitle("Halaman Tidak Ditemukan | Natural Language Business Intelligence")
 public class NotFoundView extends Main implements HasErrorParameter<NotFoundException> {
 
-    private final Paragraph message = new Paragraph(
-            "Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
-    );
-
     public NotFoundView() {
         addClassName("auth-page");
 
         H1 heading = new H1("Halaman Tidak Ditemukan");
         heading.addClassName("auth-title");
 
+        Paragraph message = new Paragraph(
+                "Halaman yang Anda cari tidak tersedia atau telah dipindahkan."
+        );
         message.addClassName("auth-subtitle");
 
         Anchor workspaceLink = new Anchor("", "Kembali ke Workspace");
