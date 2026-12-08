@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: proyek
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    livereload:
+      enabled: true
+
+server:
+  port: ${APP_PORT:${PORT:8080}}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: CASHFLOWSESSION
+        http-only: true
+
+app:
+  root-username: ${ROOT_USERNAME:admin}
+  root-password: ${ROOT_PASSWORD:admin}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  openai:
+    endpoint: ${OPENAI_ENDPOINT:}
+    key: ${OPENAI_KEY:}
+    model: ${OPENAI_MODEL:}
+  bi:
+    timezone: ${BI_TIMEZONE:Asia/Jakarta}
+    rate-limit-per-minute: ${BI_RATE_LIMIT:20}
+
+vaadin:
+  launch-browser: false
+  liveReload:
+    enabled: true
